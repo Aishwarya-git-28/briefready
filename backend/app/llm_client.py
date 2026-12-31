@@ -11,16 +11,17 @@ import json
 import logging
 import os
 import re
+from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 VALID_PILLARS = (
     "Deliverables",
@@ -249,7 +250,7 @@ _PILLAR_PATTERNS: list[tuple[str, str, re.Pattern[str], re.Pattern[str]]] = [
         "Content Ownership",
         "Assets, Copy & IP Ownership",
         re.compile(
-            r"(?:copy|content|photos?|images?|assets?|logo|branding|brand\s+kit|figma|source\s+files?|ownership|rights|we(?:'ll|\s+will)\s+provide|i(?:'ll|\s+will)\s+send|client\s+provides?)",
+            r"(?:copy|content|photos?|images?|assets?|logos?|branding|brand\s+kit|source\s+files?|ownership|rights|we(?:'ll|\s+will)\s+(?:provide|share|send)|i(?:'ll|\s+will)\s+(?:provide|share|send)|client\s+provides?)",
             re.IGNORECASE,
         ),
         re.compile(r"\b(?:maybe|some|later|tbd|figure\s+it\s+out|rough|draft|placeholder|whatever)\b", re.IGNORECASE),
@@ -270,7 +271,7 @@ _PILLAR_PATTERNS: list[tuple[str, str, re.Pattern[str], re.Pattern[str]]] = [
             r"(?:need|want|looking\s+for|build|design|create|redesign|develop|write|produce|deliverable|website|landing\s+page|app|dashboard|campaign|logo|wireframe|prototype|blog|post|page|screen|deck|email|newsletter|seo|store)",
             re.IGNORECASE,
         ),
-        re.compile(r"\b(?:modern|clean|simple|basic|nice|sleek|cool|engaging|refresh|vibe|something|stuff|etc\.?|similar)\b", re.IGNORECASE),
+        re.compile(r"\b(?:modern|clean|simpler?|basic|nice|sleek|cool|engaging|refresh|vibe|something|stuff|etc\.?|similar)\b", re.IGNORECASE),
     ),
 ]
 
@@ -304,7 +305,6 @@ def _extract_deterministic_offline(
     ]
 
     audit_items: list[dict[str, Any]] = []
-    seen_pillars: set[str] = set()
 
     for pillar, label, match_re, vague_re in _PILLAR_PATTERNS:
         for start, end, segment in segments:
@@ -332,25 +332,33 @@ def _extract_deterministic_offline(
                     "explanation": explanation,
                 }
             )
-            seen_pillars.add(pillar)
             break
 
+    # Emit blocker-first questions ONLY for Unclear pillars here;
+    # rubrics.enforce_six_pillars supplies archetype-tailored questions for Missing pillars.
     questions: list[dict[str, Any]] = []
-    for pillar in VALID_PILLARS:
-        if pillar not in seen_pillars:
-            tier = (
-                "Critical Blocker"
-                if pillar in ("Deliverables", "Timeline", "Budget")
-                else "Kickoff Clarification"
-            )
-            questions.append(
-                {
-                    "tier": tier,
-                    "pillar": pillar,
-                    "question": f"Could you confirm the exact {pillar.lower()} requirements for this {detected_archetype} project?",
-                    "why_it_matters": f"Without confirmed {pillar.lower()}, scope, pricing, or delivery expectations may drift.",
-                }
-            )
+    for item in audit_items:
+        if item.get("status") != "Unclear":
+            continue
+        pillar = str(item.get("pillar"))
+        tier = (
+            "Critical Blocker"
+            if pillar in ("Deliverables", "Timeline", "Budget")
+            else "Kickoff Clarification"
+        )
+        questions.append(
+            {
+                "tier": tier,
+                "pillar": pillar,
+                "question": (
+                    f"You mentioned \"{str(item.get('value', '')).rstrip('.')}\" — could you confirm "
+                    f"the exact {pillar.lower()} specifics before we start?"
+                ),
+                "why_it_matters": (
+                    f"Ambiguous {pillar.lower()} phrasing creates scope, cost, or schedule risk."
+                ),
+            }
+        )
 
     return {
         "audit_items": audit_items,

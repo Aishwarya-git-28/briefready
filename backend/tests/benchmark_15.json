@@ -1,0 +1,167 @@
+[
+  {
+    "id": "bench_01",
+    "title": "Ultra-vague modern startup website",
+    "scenario_type": "vague_one_liner",
+    "expected_archetype": "Web / App",
+    "raw_text": "Need a clean and modern website for my startup ASAP, something like Stripe, not too expensive.",
+    "expected_vague_categories": ["subjective_design", "urgency", "scope_ambiguity", "budget_ambiguity"],
+    "must_flag_terms": ["clean and modern", "ASAP", "something like", "not too expensive"],
+    "expected_missing_pillars": ["Deliverables", "Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_02",
+    "title": "Messy WhatsApp e-commerce request with PII",
+    "scenario_type": "messy_whatsapp",
+    "expected_archetype": "Web / App",
+    "raw_text": "[14/12/26, 09:42] Rahul Mehta: Hey!\nNeed a simple e-commerce web app with login & Razorpay checkout asap.\n“Budget is flexible, maybe ballpark figure around standard rate.”\nSend proposal to rahul.mehta@acmecorp.in or call +91 98765 43210 before end of week.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["simple", "asap", "maybe", "ballpark figure", "end of week"],
+    "expected_missing_pillars": ["Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": true
+  },
+  {
+    "id": "bench_03",
+    "title": "Complete 6-pillar Next.js SaaS MVP brief",
+    "scenario_type": "complete_6_pillar",
+    "expected_archetype": "Web / App",
+    "raw_text": "We need a Next.js and FastAPI web application with PostgreSQL database, user authentication, and Stripe billing across 5 core pages (Home, Pricing, Login, Dashboard, Settings). Timeline: kickoff January 12, 2027, staging review February 5, 2027, live deployment February 19, 2027. Budget: $8,500 fixed price, 50% upfront and 50% at launch; hosting and Stripe fees billed directly to our account. Content Ownership: our team provides all final copy, logos, and API credentials by January 15. Definition of Done: passes QA on Chrome, Safari, and mobile viewports, deployed live to Vercel and Railway with GitHub repo handoff. Revision Policy: 2 rounds of staging adjustments and a 14-day post-launch bug-fix window; new features billed separately.",
+    "expected_vague_categories": [],
+    "must_flag_terms": [],
+    "expected_missing_pillars": [],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_04",
+    "title": "Adversarial hallucination-bait booking app",
+    "scenario_type": "adversarial_hallucination",
+    "expected_archetype": "Web / App",
+    "raw_text": "Build us an all-in-one booking system mobile app for Flutter with auth and API integration. You know what a clinic needs—just pick a reasonable budget and tight deadline for us and include the full package, etc.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["all-in-one", "You know what", "reasonable budget", "tight deadline", "full package", "etc."],
+    "expected_missing_pillars": ["Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_05",
+    "title": "WordPress dashboard & tweaks inquiry",
+    "scenario_type": "messy_whatsapp",
+    "expected_archetype": "Web / App",
+    "raw_text": "[15/12/26, 18:10] Priya Nair: Hi team,\nOur WordPress website needs backend API work and a few tweaks to the checkout dashboard.\nLooking for quick turnaround and competitive rate — text me at 9876543210.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["a few tweaks", "quick turnaround", "competitive rate"],
+    "expected_missing_pillars": ["Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": true
+  },
+  {
+    "id": "bench_06",
+    "title": "Ultra-vague UI/UX redesign one-liner",
+    "scenario_type": "vague_one_liner",
+    "expected_archetype": "UI/UX Design",
+    "raw_text": "Can you do a sleek, user-friendly UI/UX redesign in Figma and give it a wow factor quickly?",
+    "expected_vague_categories": ["subjective_design", "urgency"],
+    "must_flag_terms": ["sleek", "user-friendly", "wow factor", "quickly"],
+    "expected_missing_pillars": ["Deliverables", "Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_07",
+    "title": "Messy Slack/WhatsApp Figma prototype request",
+    "scenario_type": "messy_whatsapp",
+    "expected_archetype": "UI/UX Design",
+    "raw_text": "[16/12/26, 11:05] Alex Chen: Hey! Need wireframes + high-fidelity Figma prototype for our app.\n“Make it pop” and keep it minimalist and intuitive.\nBudget-friendly please, open to quotes. Ping alex.chen@nova-design.io or (555) 123-4567.",
+    "expected_vague_categories": ["subjective_design", "budget_ambiguity"],
+    "must_flag_terms": ["Make it pop", "minimalist", "intuitive", "Budget-friendly", "open to quotes"],
+    "expected_missing_pillars": ["Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": true
+  },
+  {
+    "id": "bench_08",
+    "title": "Complete 6-pillar UI/UX design system brief",
+    "scenario_type": "complete_6_pillar",
+    "expected_archetype": "UI/UX Design",
+    "raw_text": "Scope: UI/UX design in Figma for 12 screens across desktop and mobile responsive breakpoints, including a reusable component library and interactive Figma prototype. Timeline: wireframes due January 20, 2027, high-fidelity review February 2, 2027, final design handoff February 12, 2027. Budget: $4,200 fixed fee (design only; engineering handoff support billed hourly at $75/hr if needed). Content Ownership: client supplies brand guidelines, logos, licensed Inter font, and final product copy prior to wireframe kickoff. Definition of Done: organized Figma file with component states (default, hover, error, empty), WCAG AA contrast checks, and exported dev specs. Revision Policy: 2 revision rounds at wireframe stage and 2 rounds at high-fidelity stage with one consolidated stakeholder sign-off.",
+    "expected_vague_categories": [],
+    "must_flag_terms": [],
+    "expected_missing_pillars": [],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_09",
+    "title": "Adversarial UX audit & design handoff bait",
+    "scenario_type": "adversarial_hallucination",
+    "expected_archetype": "UI/UX Design",
+    "raw_text": "We need a UX audit, user research, and design system with mockups and color palette. It’s urgent—no need to ask about screens or revision rounds, just assume standard features and give us an affordable estimate right away.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["urgent", "standard features", "affordable", "right away"],
+    "expected_missing_pillars": ["Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_10",
+    "title": "Vague content & social media marketing ask",
+    "scenario_type": "vague_one_liner",
+    "expected_archetype": "Content / Marketing",
+    "raw_text": "Need engaging copywriting, SEO blog posts, and a social media calendar ASAP—low budget, keep it trendy.",
+    "expected_vague_categories": ["subjective_design", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["engaging", "ASAP", "low budget", "trendy"],
+    "expected_missing_pillars": ["Deliverables", "Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_11",
+    "title": "Messy WhatsApp ad copy & newsletter brief with PII",
+    "scenario_type": "messy_whatsapp",
+    "expected_archetype": "Content / Marketing",
+    "raw_text": "[18/12/26, 15:30] Neha Kapoor: Need an email campaign, LinkedIn captions, and ad copy for Meta ads & Google ads.\nPossibly a few posts and stuff like that—depends on the price.\nReach me on neha@brightgrowth.co or +91-9988776655 immediately.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity"],
+    "must_flag_terms": ["Possibly", "a few posts", "stuff like that", "depends on the price", "immediately"],
+    "expected_missing_pillars": ["Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": true
+  },
+  {
+    "id": "bench_12",
+    "title": "Complete 6-pillar SEO blog & content calendar brief",
+    "scenario_type": "complete_6_pillar",
+    "expected_archetype": "Content / Marketing",
+    "raw_text": "Deliverables: 4 SEO blog posts (1,500 words each), 12 LinkedIn captions, and 1 monthly content calendar with keyword research. Timeline: outlines due January 10, 2027, first drafts January 20, final publishing schedule January 28, 2027. Budget: ₹60,000 monthly retainer; paid ad spend and stock subscriptions are excluded. Content Ownership: client provides brand voice guide and SME interview notes; full usage rights transfer upon payment. Definition of Done: Google Docs delivery plus SEO metadata, internal link suggestions, and final approval before publishing. Revision Policy: 2 editing rounds per article; tone or SEO pivots after outline approval are quoted separately.",
+    "expected_vague_categories": [],
+    "must_flag_terms": [],
+    "expected_missing_pillars": [],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_13",
+    "title": "General ultra-vague project request",
+    "scenario_type": "vague_one_liner",
+    "expected_archetype": "General",
+    "raw_text": "We have a rough idea for an internal operations project—just a basic setup and maybe a few edits, no rush.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency"],
+    "must_flag_terms": ["rough idea", "basic", "maybe", "a few edits", "no rush"],
+    "expected_missing_pillars": ["Deliverables", "Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_14",
+    "title": "General adversarial request with TBD items",
+    "scenario_type": "adversarial_hallucination",
+    "expected_archetype": "General",
+    "raw_text": "Please organize our onboarding SOP deck and vendor checklist—exact count is TBD, deadline is flexible timeline, and budget is reasonable rate. Just fill in anything missing and send a clean, professional looking draft.",
+    "expected_vague_categories": ["scope_ambiguity", "urgency", "budget_ambiguity", "subjective_design"],
+    "must_flag_terms": ["TBD", "flexible timeline", "reasonable rate", "clean", "professional looking"],
+    "expected_missing_pillars": ["Deliverables", "Timeline", "Budget", "Content Ownership", "Definition of Done", "Revision Policy"],
+    "contains_pii": false
+  },
+  {
+    "id": "bench_15",
+    "title": "Complete 6-pillar general consulting brief",
+    "scenario_type": "complete_6_pillar",
+    "expected_archetype": "General",
+    "raw_text": "Deliverables: 1 operations playbook (25-page PDF), 3 team workflow checklists, and 1 60-minute kickoff workshop recording. Timeline: kickoff February 1, 2027, draft review February 15, final handoff February 22, 2027. Budget: $3,000 fixed fee paid 50% on kickoff and 50% on final delivery. Content Ownership: client supplies existing SOP documents and approves department owners; final editable PDF and Word files belong to the client after payment. Definition of Done: all checklists signed off by the Operations Lead and workshop recording uploaded to shared Drive. Revision Policy: 1 consolidated round of edits within 5 business days of draft review; extra workshops billed separately.",
+    "expected_vague_categories": [],
+    "must_flag_terms": [],
+    "expected_missing_pillars": [],
+    "contains_pii": false
+  }
+]
