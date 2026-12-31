@@ -28,6 +28,9 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Archives
+*.zip
+
 # IDE / OS
 .vscode/
 .idea/
